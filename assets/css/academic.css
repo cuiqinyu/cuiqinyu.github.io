@@ -153,7 +153,7 @@ time {font-variant-numeric:tabular-nums;color:var(--accent)}
 html[lang=zh] .intro h1 {letter-spacing:.06em;font-size:clamp(2.4rem,4.6vw,3.8rem)}
 html[lang=zh] .work h3 {line-height:1.55;letter-spacing:0}
 .cv h2 {border-bottom:1px solid #94aaa7;padding-bottom:12px;margin:42px 0 22px;font-size:1.68rem}
-.cv h3 {font:600 1.04rem/1.5 "Segoe UI",Arial,"Microsoft YaHei",sans-serif;letter-spacing:0;color:var(--accent);margin:24px 0 12px}
+.cv h3 {font:400 1.04rem/1.5 "Segoe UI",Arial,"Microsoft YaHei",sans-serif;letter-spacing:0;color:var(--accent);margin:24px 0 12px}
 .dates,.awards li {display:grid;align-items:baseline;gap:18px 24px}
 .dates {grid-template-columns:176px 1fr}
 .dates dt,.awards time {font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--muted)}
