@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.url != "/" %}{{ page.title | escape }} · {% endif %}Qinyu Cui 崔秦毓{% if page.url == "/" %} · Transport Geography{% endif %}</title>
+  <meta name="description" content="{{ page.description | default: page.title | default: site.description | strip_html | escape }}">
+  <meta property="og:title" content="{{ page.title | escape }}{% if page.url != '/' %} · Qinyu Cui{% endif %}">
+  <meta property="og:image" content="{{ site.url }}/images/{{ site.author.avatar }}">
+  <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Qinyu Cui">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="/images/route.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/academic.css">
+  <script>
+    try { if (localStorage.getItem('language') === 'zh') document.documentElement.lang = 'zh'; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="mast wrap">
+    <a class="brand" href="/"><img src="/images/route.svg" width="38" height="38" alt="">Qinyu Cui</a>
+    <nav aria-label="Main">
+      {% for item in site.data.navigation.main %}
+        <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% elsif page.url contains item.url and item.url != "/" %} aria-current="location"{% endif %}><span class="en">{{ item.title }}</span><span class="zh">{{ item.zh }}</span></a>
+      {% endfor %}
+    </nav>
+    <button id="language" type="button" hidden><span class="en" lang="zh">中文</span><span class="zh" lang="en">English</span></button>
+  </header>
+  <main class="wrap" id="content">{{ content }}</main>
+  <footer class="wrap base">
+    <span>© {{ site.time | date: '%Y' }} Qinyu Cui</span>
+    <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+  </footer>
+  <script>
+    const languageButton = document.getElementById('language');
+    languageButton.hidden = false;
+    languageButton.onclick = () => {
+      const root = document.documentElement;
+      root.lang = root.lang === 'en' ? 'zh' : 'en';
+      try { localStorage.setItem('language', root.lang); } catch (e) {}
+    };
+  </script>
+</body>
+</html>

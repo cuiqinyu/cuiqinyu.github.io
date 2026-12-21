@@ -7,9 +7,9 @@
 
 # Site Settings
 locale                   : "en-US"
-title                    : "About me"
+title                    : "Qinyu Cui"
 title_separator          : "-"
-name                     : &name "About me (关于我)"
+name                     : &name "Qinyu Cui (崔秦毓)"
 description              : &description "Urban Studies; Transport Geography; Electric Vehicles (EVs)"
 url                      : https://cuiqinyu.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
@@ -84,7 +84,7 @@ analytics:
 # Site Author
 author:
   name             : "Qinyu Cui<br>(崔秦毓)"
-  avatar           : "bio4.jpg"
+  avatar           : "bio_photo.jpg"
   bio              : "Urban Studies;<br>Transport Geography;<br>Electric Vehicles (EVs)"
   location         : "Guangzhou, GD, China"
   employer         :
@@ -106,7 +106,7 @@ author:
   impactstory      : 
   lastfm           :
   linkedin         :
-  orcid            : "http://orcid.org/0000-0001-6687-9992"
+  orcid            : "https://orcid.org/0000-0001-6687-9992"
   pinterest        :
   soundcloud       :
   stackoverflow    : 
@@ -226,7 +226,7 @@ defaults:
       path: ""
       type: publications
     values:
-      layout: single
+      layout: paper
       author_profile: true
       share: true
       comments: true
@@ -235,7 +235,7 @@ defaults:
       path: ""
       type: portfolio
     values:
-      layout: single
+      layout: entry
       author_profile: true
       share: true
       comment: true
@@ -244,7 +244,7 @@ defaults:
       path: ""
       type: talks
     values:
-      layout: talk
+      layout: entry
       author_profile: true
       share: true
 

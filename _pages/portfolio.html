@@ -1,14 +1,14 @@
 ---
-layout: archive
-title: "工作坊"
+layout: academic
+title: Workshops
 permalink: /portfolio/
-author_profile: true
 ---
-
-{% include base_path %}
-
-
-{% for post in site.portfolio %}
-  {% include archive-single.html %}
-{% endfor %}
-
+<section class="listing">
+  <h1><span class="en">Workshops</span><span class="zh">工作坊</span></h1>
+  <div class="gallery">
+  {% for event in site.portfolio reversed %}
+    <article><h2><a href="{{ event.url | escape }}">{{ event.title | escape }} →</a></h2>
+    {{ event.excerpt }}</article>
+  {% endfor %}
+  </div>
+</section>

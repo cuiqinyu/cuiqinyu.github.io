@@ -1,4 +1,8 @@
 ---
+sort_key: 202412
+authors: "L. Tan, Q. Cui, L. Chen, L. Wang"
+issue: "13(12), 2035"
+paperurl: "https://doi.org/10.3390/land13122035"
 title: "[Co-author] An Exploratory Study on Spatial Governance Toward Urban–Rural Integration: Theoretical Analysis with Case Demonstration"
 collection: publications
 permalink: /publication/2024-12-01-Land-CoAuther

@@ -1,0 +1,9 @@
+---
+title: "Assessing nighttime homeless shelter accessibility and its socioeconomic associations in Los Angeles"
+permalink: "/publication/shelter-access/"
+sort_key: 202602
+authors: "S. Yi, X. Li, L. Wang, W. Tu, Q. Cui, Y. Zhang, X. Chen, T. Zhao"
+venue: "Journal of Transport Geography"
+issue: "131, 104553"
+paperurl: "https://doi.org/10.1016/j.jtrangeo.2026.104553"
+---

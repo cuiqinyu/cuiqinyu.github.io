@@ -1,16 +1,15 @@
 ---
-layout: archive
-title: "会议宣讲"
+layout: academic
+title: Talks
 permalink: /talks/
-author_profile: true
 ---
-
-{% if site.talkmap_link == true %}
-
-<p style="text-decoration:underline;"><a href="/talkmap.html">See a map of all the places I've given a talk!</a></p>
-
-{% endif %}
-
-{% for post in site.talks reversed %}
-  {% include archive-single-talk.html %}
-{% endfor %}
+<section class="listing">
+  <h1><span class="en">Conference talks</span><span class="zh">会议宣讲</span></h1>
+  {% for event in site.talks reversed %}
+  <article class="event">
+    <time>{{ event.date | date: '%Y.%m' }}</time>
+    <div><h2><a href="{{ event.url }}">{{ event.title | escape }} →</a></h2>
+    <p>{{ event.venue | escape }} · {{ event.location | escape }}</p></div>
+  </article>
+  {% endfor %}
+</section>

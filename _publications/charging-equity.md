@@ -1,0 +1,9 @@
+---
+title: "Optimizing spatial equity in public EV charging accessibility using mobility demand"
+permalink: "/publication/charging-equity/"
+sort_key: 202610
+authors: "J. Liu, J. Kang, X. Yang, Q. Cui, E. Ke, L. Xu, Y. Li"
+venue: "Sustainable Cities and Society"
+issue: "150, 107925"
+paperurl: "https://doi.org/10.1016/j.scs.2026.107925"
+---

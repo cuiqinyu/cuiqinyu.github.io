@@ -1,0 +1,32 @@
+---
+layout: academic
+title: Publications
+permalink: /publications/
+description: Journal articles, conference proceedings and preprints by Qinyu Cui.
+---
+<section class="listing">
+  <div class="heading"><h1><span class="en">Publications</span><span class="zh">研究成果</span></h1>
+    <a href="{{ site.author.googlescholar | escape }}">Google Scholar ↗</a>
+  </div>
+  {% assign works = site.publications | sort: 'sort_key' | reverse %}
+  <nav class="years" aria-label="Publication years">
+  {% for paper in works %}{% unless paper.kind %}
+    {% assign year = paper.sort_key | divided_by: 100 %}
+    {% if year != prev %}<a href="#y{{ year }}">{{ year }}</a>{% assign prev = year %}{% endif %}
+  {% endunless %}{% endfor %}
+  <a href="#preprints"><span class="en">Preprints</span><span class="zh">预印本</span></a>
+  <a href="#projects"><span class="en">Projects</span><span class="zh">竞赛作品</span></a>
+  </nav>
+  {% for paper in works %}{% unless paper.kind %}
+    {% assign year = paper.sort_key | divided_by: 100 %}
+    {% if year != last_year %}
+      <h2 id="y{{ year }}">{{ year }}</h2>
+      {% assign last_year = year %}
+    {% endif %}
+    {% include work.html paper=paper %}
+  {% endunless %}{% endfor %}
+  <h2 id="preprints"><span class="en">Preprints</span><span class="zh">预印本</span></h2>
+  {% for paper in works %}{% if paper.kind == 'preprint' %}{% include work.html paper=paper %}{% endif %}{% endfor %}
+  <h2 id="projects"><span class="en">Competition projects</span><span class="zh">竞赛作品</span></h2>
+  {% for paper in works %}{% if paper.kind == 'project' %}{% include work.html paper=paper %}{% endif %}{% endfor %}
+</section>

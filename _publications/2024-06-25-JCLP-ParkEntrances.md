@@ -1,4 +1,8 @@
 ---
+sort_key: 202406
+authors: "Q. Cui, L. Tan, H. Ma, X. Wei, S. Yi, D. Zhao, H. Lu, P. Lin"
+issue: "467, 142951"
+paperurl: "https://doi.org/10.1016/j.jclepro.2024.142951"
 title: "[First-author] Effective or useless? Assessing the impact of park entrance addition policy on green space services from the 15-min city perspective"
 collection: publications
 permalink: /publication/2024-06-25-JCLP-ParkEntrances

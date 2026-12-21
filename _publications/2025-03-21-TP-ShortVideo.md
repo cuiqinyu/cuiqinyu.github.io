@@ -1,4 +1,8 @@
 ---
+sort_key: 202506
+authors: "Q. Cui, Y. Zhang, H. Ma, K. Zhang, J. Peng, Z. Chen, P. Lin, Z. Lin"
+issue: "167, 1–15"
+paperurl: "https://doi.org/10.1016/j.tranpol.2025.03.012"
 title: "[First-author] How about electric vehicle? Sensing owners’ experiences and attitudes through online short video"
 collection: publications
 permalink: /publication/2025-03-21-TP-ShortVideo

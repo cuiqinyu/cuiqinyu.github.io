@@ -1,0 +1,10 @@
+---
+title: "Available but avoided? How infrastructure perception, perceived safety and perceived risk relate to e-bike riders’ intrusion into motor-vehicle lanes"
+permalink: "/publication/ebike-lane-intrusion/"
+sort_key: 202701
+authors: "Z. Yang, J. Tang, Q. Cui, P. Lin, Z. Chen, S. Koppel"
+venue: "Journal of Transport & Health"
+issue: "52, 102422"
+paperurl: "https://doi.org/10.1016/j.jth.2026.102422"
+online: true
+---

@@ -1,4 +1,9 @@
 ---
+sort_key: 202601
+authors: "L. Cai, Q. Cui, Z. Yang, J. Liu, K. Zhang"
+issue: "130, 104488"
+corresponding: true
+paperurl: "https://doi.org/10.1016/j.jtrangeo.2025.104488"
 title: "[Corresponding-author] Revisiting electric vehicle charging station accessibility: A home and workplace dual-scenario perspective"
 collection: publications
 permalink: /publication/2025-11-16-JTG-Corresponding

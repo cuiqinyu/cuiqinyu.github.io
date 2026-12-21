@@ -1,4 +1,8 @@
 ---
+sort_key: 202602
+authors: "H. Ma, Y. Zhang, Q. Cui, M.-P. Kwan, J. Cai"
+issue: "53(2), 319–335"
+paperurl: "https://doi.org/10.1177/23998083251362610"
 title: "[Co-author] Perceived distance to greenery affects psychological restoration"
 collection: publications
 permalink: /publication/2025-07-28-EPB-CoAuther

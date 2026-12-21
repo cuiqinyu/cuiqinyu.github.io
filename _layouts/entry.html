@@ -1,0 +1,11 @@
+---
+layout: academic
+---
+<article class="reading">
+  {% if page.url contains "/talks/" %}<a class="back" href="/talks/">← <span class="en">Talks</span><span class="zh">会议宣讲</span></a>
+  {% elsif page.url contains "/portfolio/" %}<a class="back" href="/portfolio/">← <span class="en">Workshops</span><span class="zh">工作坊</span></a>{% endif %}
+  <h1>{{ page.title | escape }}{% if page.url == "/cv/" %} <span class="cn" lang="zh">个人简历</span>{% endif %}</h1>
+  {% if page.date %}<p class="venue">{{ page.date | date: '%Y.%m' }}{% if page.location %} · {{ page.location }}{% endif %}</p>{% endif %}
+  {% if page.url contains "/portfolio/" %}{{ page.excerpt }}{% endif %}
+  <div class="prose">{{ content }}</div>
+</article>

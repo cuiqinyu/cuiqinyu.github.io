@@ -1,22 +1,16 @@
-# main links links
 main:
-  - title: "Researchs (研究成果)"
+  - title: About
+    zh: 关于我
+    url: /
+  - title: Publications
+    zh: 研究成果
     url: /publications/
-
-  - title: "Talks (会议宣讲)"
-    url: /talks/    
-
- # - title: "Teaching"
- #   url: /teaching/    
-    
-  - title: "Workshops (工作坊)"
+  - title: Talks
+    zh: 会议宣讲
+    url: /talks/
+  - title: Workshops
+    zh: 工作坊
     url: /portfolio/
-        
- # - title: "Blog Posts"
- #   url: /year-archive/
-    
-  - title: "CV (个人简历)"
+  - title: CV
+    zh: 个人简历
     url: /cv/
-    
- # - title: "Guide"
- #   url: /markdown/

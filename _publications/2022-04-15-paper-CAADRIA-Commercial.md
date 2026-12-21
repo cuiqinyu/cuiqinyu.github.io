@@ -1,4 +1,6 @@
 ---
+sort_key: 202204
+authors: "Q. Cui, S. Zhang, Y. Huang"
 title: "[First-author] Retail Commercial Space Clustering Based on Post-carbon Era Context: A Case Study of Shanghai"
 collection: publications
 permalink: /publication/2010-10-01-paper-title-number-2

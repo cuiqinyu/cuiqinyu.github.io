@@ -1,4 +1,7 @@
 ---
+sort_key: 202303
+authors: "Q. Cui, P. Gong, G. Yang, S. Zhang, Y. Huang, S. Shen, B. Wei, Y. Chen"
+issue: "13(3), 715"
 title: "[First-author] Women-Oriented Evaluation of Perceived Safety of Walking Routes between Home and Mass Transit: A Case Study and Methodology Test in Guangzhou"
 collection: publications
 permalink: /publication/2023-03-09-BUILDINGS-SVI

@@ -1,4 +1,10 @@
 ---
+sort_key: 202508
+authors: "Q. Cui, C. Huang, K. Zhang, C. Gao, T. Gu, E. Ke, P. Lin"
+issue: "145, 104805"
+featured: 3
+art: "weather"
+paperurl: "https://doi.org/10.1016/j.trd.2025.104805"
 title: "[First-author] Weather effects on highway travel volume: Electric vs. Fuel vehicles"
 collection: publications
 permalink: /publication/2025-05-16-TRD-EVWeather

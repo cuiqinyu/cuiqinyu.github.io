@@ -1,4 +1,7 @@
 ---
+sort_key: 202208
+authors: "Q. Cui, Y. Huang, G. Yang, Y. Chen"
+issue: "19(15), 9611"
 title: "[First-author] Measuring Green Exposure Levels in Communities of Different Economic Levels at Different Completion Periods: Through the Lens of Social Equity"
 collection: publications
 permalink: /publication/2015-10-01-paper-title-number-3

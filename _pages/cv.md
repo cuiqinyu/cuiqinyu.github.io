@@ -1,5 +1,5 @@
 ---
-layout: archive
+layout: entry
 title: "CV"
 permalink: /cv/
 author_profile: true
@@ -13,7 +13,7 @@ redirect_from:
 * BS, **Lanzhou University of Technology**, 2015.09 — 2020.06
 * MS, **Shenzhen University**, 2020.09 — 2023.06
 * PhD, **South China University of Technology**, 2023.09 — 2027.06 (expected)
-* Visting, **Ghent University**, 2026.02 — 2027.02 (expected)
+* Visiting, **Ghent University**, 2026.02 — 2027.02 (expected)
 
 * 本科, **兰州理工大学**, 2015.09 — 2020.06
 * 硕士, **深圳大学**, 2020.09 — 2023.06

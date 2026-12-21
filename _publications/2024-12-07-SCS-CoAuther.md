@@ -1,4 +1,8 @@
 ---
+sort_key: 202501
+authors: "T. Gu, H. Zhao, L. Yue, J. Guo, Q. Cui, J. Tang, Z. Gong, P. Zhao"
+issue: "118, 106029"
+paperurl: "https://doi.org/10.1016/j.scs.2024.106029"
 title: "[Co-author] Attribution analysis of urban social resilience differences under rainstorm disaster impact: Insights from interpretable spatial machine learning framework"
 collection: publications
 permalink: /publication/2024-12-07-SCS-CoAuther
