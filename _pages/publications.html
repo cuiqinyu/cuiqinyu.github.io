@@ -17,6 +17,10 @@ description: Journal articles, conference proceedings and preprints by Qinyu Cui
   <a href="#preprints"><span class="en">Preprints</span><span class="zh">预印本</span></a>
   <a href="#projects"><span class="en">Projects</span><span class="zh">竞赛作品</span></a>
   </nav>
+  <div class="esi-key">
+    <span>{% include esi-icon.html type="trophy" id="key" %}<span class="en">ESI Highly Cited Paper</span><span class="zh">ESI 高被引论文</span></span>
+    <span>{% include esi-icon.html type="flame" id="key" %}<span class="en">ESI Hot Paper</span><span class="zh">ESI 热点论文</span></span>
+  </div>
   {% for year in years %}
     <h2 id="y{{ year.name }}">{{ year.name }}</h2>
     {% assign lead = "" | split: "," %}

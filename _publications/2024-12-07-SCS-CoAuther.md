@@ -1,4 +1,6 @@
 ---
+highly_cited: true
+hot_paper: true
 title_zh: "暴雨灾害下城市社会韧性差异的归因分析——基于可解释空间机器学习框架"
 sort_key: 202501
 authors: "T. Gu, H. Zhao, L. Yue, J. Guo, Q. Cui, J. Tang, Z. Gong, P. Zhao"

@@ -1,4 +1,5 @@
 ---
+highly_cited: true
 title_zh: "电动汽车怎么样？从网络短视频看车主的用车体验与态度"
 featured: 4
 art: "ev-owners"

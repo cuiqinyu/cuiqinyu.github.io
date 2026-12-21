@@ -6,5 +6,5 @@
   {% endif %}
   <p class="authors">{{ names }}</p>
 {% endif %}
-<p class="venue"><cite>{{ work.venue | strip | escape }}</cite>{% if work.issue %} {{ work.issue }}{% endif %}
+<p class="venue"><cite{% if work.kind or work.conference %} class="non-journal"{% endif %}>{{ work.venue | strip | escape }}</cite>{% if work.issue %} {{ work.issue }}{% endif %}
   <span class="year">{{ work.sort_key | divided_by: 100 }}</span></p>

@@ -54,14 +54,21 @@ strong {font-weight:600;color:var(--ink)}
 .heading>a,.back {font-size:.9rem;font-weight:600}
 .selected .heading,.listing h2[id] {border-bottom:1px solid #879e9c}
 .work {display:flex;gap:30px;align-items:center;border-bottom:1px solid var(--line);padding:26px 0}
-.work img {width:17%;height:auto;border-radius:3px}
-.work>div {flex:1;min-width:0}
+.work .cover {width:17%;position:relative}
+.cover img {display:block;width:100%;height:auto;border-radius:3px}
+.ev-symbol {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.work-text {flex:1;min-width:0}
 .work h3 {font-size:1.34rem;line-height:1.3;letter-spacing:-.012em;text-wrap:pretty}
 .arrow {display:inline-block;font:normal .8em/1 Arial,sans-serif;margin-left:.35em;color:var(--accent)}
 .authors,.venue,.role,.year {font-size:.88rem;line-height:1.55}
 .authors {color:var(--muted);margin:8px 0 4px}
 .venue {color:var(--accent)}
-.venue cite {font-weight:600;font-style:normal}
+.venue cite {font-weight:600;font-style:italic}
+.venue cite.non-journal {font-style:normal}
+.esi-key {display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;color:var(--muted);font-size:.86rem}
+.esi-key>span {display:inline-flex;align-items:center;gap:6px}
+.esi-icon {display:inline-block;width:1em;height:1em;vertical-align:-.12em}
+.esi-key .esi-icon {width:18px;height:18px}
 .year {color:var(--muted)}
 .year:before,.role:before {content:"·";padding:0 .45em}
 .role {color:var(--muted);font-size:.82rem;white-space:nowrap}
@@ -124,7 +131,7 @@ time {font-variant-numeric:tabular-nums;color:var(--accent)}
   .heading>a {font-size:.85rem}
   h2 {font-size:1.6rem}
   .work {gap:16px;align-items:flex-start}
-  .work img {width:23%}
+  .work .cover {width:23%}
   .work h3,.listing .work h3 {font-size:1.2rem}
   .gallery {grid-template-columns:1fr}
   .listing,.reading {margin-top:34px}
@@ -137,7 +144,7 @@ time {font-variant-numeric:tabular-nums;color:var(--accent)}
   .discipline {text-wrap:balance}
   .intro h1 {align-self:start}
   .work {display:block;padding:21px 0}
-  .work img {width:clamp(88px,25vw,124px);float:right;margin:4px 0 8px 14px}
+  .work .cover {width:clamp(88px,25vw,124px);float:right;margin:4px 0 8px 14px}
   .work:after {content:"";display:block;clear:both}
   .heading h2 {font-size:1.45rem}
   .links {font-size:.84rem}
