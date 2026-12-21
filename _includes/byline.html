@@ -7,4 +7,4 @@
   <p class="authors">{{ names }}</p>
 {% endif %}
 <p class="venue"><cite>{{ work.venue | strip | escape }}</cite>{% if work.issue %} {{ work.issue }}{% endif %}
-  <span class="year">{{ work.sort_key | divided_by: 100 }}</span>{% if work.online %} <span class="role"><span class="en">Online{% if work.sort_key > 202699 %} in 2026{% endif %}</span><span class="zh">{% if work.sort_key > 202699 %}2026 年{% endif %}已上线</span></span>{% endif %}</p>
+  <span class="year">{{ work.sort_key | divided_by: 100 }}</span></p>
