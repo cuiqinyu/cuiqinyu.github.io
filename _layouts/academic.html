@@ -18,6 +18,8 @@
     const originalTitle = document.title;
     function setLanguage(lang) {
       root.lang = lang === 'zh' ? 'zh' : 'en';
+      const logo = document.querySelector('.brand img');
+      if (logo) logo.alt = root.lang === 'zh' ? '首页' : 'Home';
       document.title = root.lang === 'zh' ? document.querySelector('title').dataset.zh : originalTitle;
       try { localStorage.setItem('language', root.lang); } catch (e) {}
     }
@@ -34,7 +36,7 @@
 <body>
   <a class="skip" href="#content"><span class="en">Skip to content</span><span class="zh">跳到正文</span></a>
   <header class="mast wrap">
-    <a class="brand" href="/"><img src="/images/route.svg" width="38" height="38" alt=""><span class="en">Qinyu Cui</span><span class="zh">崔秦毓</span></a>
+    <a class="brand" href="/"><img src="/images/route.svg" width="38" height="38" alt="Home"></a>
     <nav aria-label="Main">
       {% for item in site.data.navigation.main %}
         <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% elsif page.url contains item.url and item.url != "/" %} aria-current="location"{% endif %}><span class="en">{{ item.title }}</span><span class="zh">{{ item.zh }}</span></a>
