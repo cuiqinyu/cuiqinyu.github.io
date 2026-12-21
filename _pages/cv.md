@@ -55,6 +55,7 @@ redirect_from:
 * *Societies.*
 * *Sustainability.*
 * *Sustainable Cities and Society.*
+* *The Professional Geographer.*
 * *Traffic Injury Prevention.*
 * *Transportation Research Record.*
 * *Transport Policy.*
