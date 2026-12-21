@@ -3,7 +3,6 @@ title_en: "Research on Coupling and Coordination Relationship Between Expressway
 title: "高速公路运输与区域经济耦合协调关系研究"
 permalink: "/publication/expressway-regional-economy/"
 sort_key: 202610
-local_first: true
 authors: "林培群，邓锴宇，崔秦毓，彭瑾晗"
 venue: "华南理工大学学报（自然科学版）"
 issue: "(10), 83–98"

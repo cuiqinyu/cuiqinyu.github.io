@@ -1,6 +1,6 @@
 ---
 title_zh: "电动汽车怎么样？从网络短视频看车主的用车体验与态度"
-featured: 3
+featured: 4
 art: "ev-owners"
 sort_key: 202506
 authors: "Q. Cui, Y. Zhang, H. Ma, K. Zhang, J. Peng, Z. Chen, P. Lin, Z. Lin"

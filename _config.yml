@@ -227,9 +227,7 @@ defaults:
       type: publications
     values:
       layout: paper
-      author_profile: true
-      share: true
-      comments: true
+      sitemap: false
   # _portfolio
   - scope:
       path: ""

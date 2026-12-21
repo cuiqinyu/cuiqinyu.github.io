@@ -2,10 +2,7 @@
 <article class="work">
   {% if include.cover %}<img src="/images/{{ paper.art }}.svg" width="168" height="112" alt="" loading="lazy">{% endif %}
   <div>
-    <h3><a href="{% if paper.local_first %}{{ paper.url }}{% else %}{{ paper.paperurl | escape }}{% endif %}">{% include local-title.html item=paper %}<span class="arrow" aria-hidden="true">{% if paper.local_first %}→{% else %}↗{% endif %}</span></a></h3>
+    <h3><a href="{{ paper.paperurl | escape }}">{% include local-title.html item=paper %}<span class="arrow" aria-hidden="true">↗</span></a></h3>
     {% include byline.html work=paper %}
-    {% unless include.cover or paper.local_first %}
-    <a href="{{ paper.url }}" class="details"><span class="en">Details</span><span class="zh">详情</span></a>
-    {% endunless %}
   </div>
 </article>
