@@ -37,17 +37,17 @@ redirect_from:
   {% for paper in selected %}{% include work.html paper=paper cover=true %}{% endfor %}
 </section>
 <section class="more">
-  <details>
+  <details open>
     <summary><span class="en">Background</span><span class="zh">学习与研究经历</span></summary>
     <p class="en">I studied urban and rural planning at Lanzhou University of Technology and earned a master’s degree in urban planning from Shenzhen University. My doctoral research applies this planning background to public EV charging, with a focus on how local climate affects charging needs.</p>
     <p class="zh">我本科在兰州理工大学学习城乡规划，随后推免至深圳大学攻读城市规划硕士学位。博士阶段，我将规划研究延伸到电动汽车公共充电服务，重点研究不同气候条件下的充电需求与设施规划。</p>
     <a href="/cv/"><span class="en">Curriculum vitae</span><span class="zh">个人简历</span> →</a>
   </details>
-  <details>
+  <details open>
     <summary><span class="en">Milestones</span><span class="zh">学术动态</span></summary>
     <ul class="timeline">{% include milestones.html %}</ul>
   </details>
-  <details>
+  <details open>
     <summary><span class="en">Science communication</span><span class="zh">学术分享</span></summary>
     <p class="en">I share reading notes and lectures on <a href="{{ site.data.outreach.wechat | escape }}">EnvironmentAndPlanningQ</a> and interview fellow students on <a href="{{ site.data.outreach.bilibili }}">Bilibili</a>.</p>
     <p class="zh">我在微信公众号 <a href="{{ site.data.outreach.wechat | escape }}">EnvironmentAndPlanningQ</a> 分享论文解析、讲座笔记和专业学习心得，也在哔哩哔哩的<a href="{{ site.data.outreach.bilibili }}">超级大汉堡五山分堡</a>分享同学访谈。</p>
