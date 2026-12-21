@@ -1,6 +1,7 @@
 ---
 layout: academic
 title: Talks
+title_zh: 会议宣讲
 permalink: /talks/
 ---
 <section class="listing">
@@ -8,8 +9,8 @@ permalink: /talks/
   {% for event in site.talks reversed %}
   <article class="event">
     <time>{{ event.date | date: '%Y.%m' }}</time>
-    <div><h2><a href="{{ event.url }}">{{ event.title | escape }} →</a></h2>
-    <p>{{ event.venue | escape }} · {{ event.location | escape }}</p></div>
+    <div><h2><a href="{{ event.url }}">{% include local-title.html item=event %} →</a></h2>
+    <p><span class="en">{{ event.venue_en | default: event.venue | escape }} · {{ event.location_en | default: event.location | escape }}</span><span class="zh">{{ event.venue_zh | default: event.venue | escape }} · {{ event.location_zh | default: event.location | escape }}</span></p></div>
   </article>
   {% endfor %}
 </section>

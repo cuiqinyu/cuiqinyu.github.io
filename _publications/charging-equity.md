@@ -1,4 +1,5 @@
 ---
+title_zh: "基于出行需求优化电动汽车公共充电设施可达性的空间公平性"
 title: "Optimizing spatial equity in public EV charging accessibility using mobility demand"
 permalink: "/publication/charging-equity/"
 sort_key: 202610

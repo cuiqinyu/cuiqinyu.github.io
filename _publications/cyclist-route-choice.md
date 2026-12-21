@@ -1,4 +1,5 @@
 ---
+title_zh: "理解骑行者的路径选择——基于分层对抗逆强化学习的行为画像"
 title: "Understanding cyclist route choice: A hierarchical adversarial inverse reinforcement learning approach to behavioral profiling"
 permalink: "/publication/cyclist-route-choice/"
 sort_key: 202610

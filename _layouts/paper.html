@@ -3,7 +3,7 @@ layout: academic
 ---
 <article class="reading paper">
   <a class="back" href="/publications/">← <span class="en">Publications</span><span class="zh">研究成果</span></a>
-  <h1>{{ page.title | split: '] ' | last | escape }}</h1>
+  <h1>{% include local-title.html item=page %}</h1>
   {% include byline.html work=page %}
   <p class="source"><a href="{{ page.paperurl | escape }}">{% if page.paperurl contains 'doi.org/' %}{{ page.paperurl | remove: 'https://doi.org/' }}{% else %}<span class="en">View source</span><span class="zh">查看原文</span>{% endif %} ↗</a>{% if page.doi %} · DOI {{ page.doi }}{% endif %}</p>
   {% if page.authors %}
@@ -15,5 +15,13 @@ layout: academic
   </details>
   {% endif %}
   {% assign body = content | strip %}
-  {% if body != empty %}<div class="prose">{{ content }}</div>{% endif %}
+  {% if body != empty %}
+    {% if page.title_en %}
+      <div class="prose zh">{{ content }}</div>
+      <details class="en"><summary>Original materials in Chinese</summary><div class="prose" lang="zh">{{ content }}</div></details>
+    {% else %}
+      <div class="prose en">{{ content | replace: '下载文章', 'Download article' | replace: '下载文献', 'View article' }}</div>
+      <details class="zh"><summary>英文原文与资料</summary><div class="prose" lang="en">{{ content }}</div></details>
+    {% endif %}
+  {% endif %}
 </article>

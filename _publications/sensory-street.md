@@ -1,4 +1,5 @@
 ---
+title_zh: "街道感知与共享单车使用——视听感知在哪些地方发挥作用？"
 title: "The sensory street: Where do audiovisual perceptions shape bike-sharing usage?"
 permalink: "/publication/sensory-street/"
 sort_key: 202704

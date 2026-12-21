@@ -1,0 +1,2 @@
+{%- assign original = include.item.title | split: '] ' | last -%}
+<span class="en">{{ include.item.title_en | default: original | escape }}</span><span class="zh">{{ include.item.title_zh | default: original | escape }}</span>

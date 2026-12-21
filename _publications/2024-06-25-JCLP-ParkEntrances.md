@@ -1,4 +1,5 @@
 ---
+title_zh: "增设公园入口有效吗？从十五分钟城市视角评估公园增设入口政策对绿地服务的影响"
 sort_key: 202406
 authors: "Q. Cui, L. Tan, H. Ma, X. Wei, S. Yi, D. Zhao, H. Lu, P. Lin"
 issue: "467, 142951"

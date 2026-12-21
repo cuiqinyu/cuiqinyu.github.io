@@ -1,4 +1,5 @@
 ---
+title_zh: "将订单时空拥挤度引入即时配送管理——动态反向两步移动搜索法"
 title: "Introducing spatiotemporal order crowdedness into the on-demand delivery management data pipeline: A dynamic inverted two-step floating catchment area (Di2SFCA) method"
 permalink: "/publication/delivery-crowdedness/"
 sort_key: 202612

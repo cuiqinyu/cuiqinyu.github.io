@@ -1,14 +1,15 @@
 ---
 layout: academic
 title: Workshops
+title_zh: 工作坊
 permalink: /portfolio/
 ---
 <section class="listing">
   <h1><span class="en">Workshops</span><span class="zh">工作坊</span></h1>
   <div class="gallery">
   {% for event in site.portfolio reversed %}
-    <article><h2><a href="{{ event.url | escape }}">{{ event.title | escape }} →</a></h2>
-    {{ event.excerpt }}</article>
+    <article><h2><a href="{{ event.url | escape }}">{% include local-title.html item=event %} →</a></h2>
+    {% include workshop.html item=event %}</article>
   {% endfor %}
   </div>
 </section>

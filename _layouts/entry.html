@@ -1,11 +1,19 @@
 ---
 layout: academic
 ---
+{% assign workshop = false %}
+{% if page.url contains '/portfolio/' %}{% assign workshop = true %}{% endif %}
 <article class="reading">
-  {% if page.url contains "/talks/" %}<a class="back" href="/talks/">← <span class="en">Talks</span><span class="zh">会议宣讲</span></a>
-  {% elsif page.url contains "/portfolio/" %}<a class="back" href="/portfolio/">← <span class="en">Workshops</span><span class="zh">工作坊</span></a>{% endif %}
-  <h1>{{ page.title | escape }}{% if page.url == "/cv/" %} <span class="cn" lang="zh">个人简历</span>{% endif %}</h1>
-  {% if page.date %}<p class="venue">{{ page.date | date: '%Y.%m' }}{% if page.location %} · {{ page.location }}{% endif %}</p>{% endif %}
-  {% if page.url contains "/portfolio/" %}{{ page.excerpt }}{% endif %}
-  <div class="prose">{{ content }}</div>
+  {% if workshop %}<a class="back" href="/portfolio/">← <span class="en">Workshops</span><span class="zh">工作坊</span></a>
+  {% else %}<a class="back" href="/talks/">← <span class="en">Talks</span><span class="zh">会议宣讲</span></a>{% endif %}
+  <h1>{% include local-title.html item=page %}</h1>
+  <p class="venue">{{ page.date | date: '%Y.%m' }}{% if page.location %} · <span class="en">{{ page.location_en | default: page.location }}</span><span class="zh">{{ page.location_zh | default: page.location }}</span>{% endif %}</p>
+  {% if workshop %}{% include workshop.html item=page %}{% endif %}
+  {% if page.summary_en %}{% assign translated = 'en' %}{% assign original_lang = 'zh' %}{% else %}{% assign translated = 'zh' %}{% assign original_lang = 'en' %}{% endif %}
+  <div class="prose {{ original_lang }}">{{ content }}</div>
+  <div class="prose {{ translated }}">
+    <p>{{ page.summary_en | default: page.summary_zh | escape }}</p>
+    {% if page.paperurl %}<a href="{{ page.paperurl | escape }}"><span class="en">Presentation materials</span><span class="zh">相关资料</span> ↗</a>{% endif %}
+    <details><summary><span class="en">Original materials in Chinese</span><span class="zh">英文原始资料</span></summary>{{ content }}</details>
+  </div>
 </article>

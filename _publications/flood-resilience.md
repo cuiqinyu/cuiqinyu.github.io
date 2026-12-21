@@ -1,4 +1,5 @@
 ---
+title_zh: "利用可解释空间智能框架识别城市街区的洪涝韧性异常"
 title: "Unveiling flood resilience anomalies in urban blocks using an explainable spatial intelligence framework"
 permalink: "/publication/flood-resilience/"
 sort_key: 202608

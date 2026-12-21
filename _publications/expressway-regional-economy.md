@@ -1,4 +1,5 @@
 ---
+title_en: "Research on Coupling and Coordination Relationship Between Expressway Transportation and Regional Economy"
 title: "高速公路运输与区域经济耦合协调关系研究"
 permalink: "/publication/expressway-regional-economy/"
 sort_key: 202610

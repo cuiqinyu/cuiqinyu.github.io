@@ -1,9 +1,10 @@
 ---
+title_zh: "天气对高速公路出行量的影响——电动汽车与燃油汽车的比较"
+featured: 2
+art: "weather"
 sort_key: 202508
 authors: "Q. Cui, C. Huang, K. Zhang, C. Gao, T. Gu, E. Ke, P. Lin"
 issue: "145, 104805"
-featured: 3
-art: "weather"
 paperurl: "https://doi.org/10.1016/j.trd.2025.104805"
 title: "[First-author] Weather effects on highway travel volume: Electric vs. Fuel vehicles"
 collection: publications

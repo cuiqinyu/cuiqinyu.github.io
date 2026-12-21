@@ -1,4 +1,5 @@
 ---
+title_zh: "后碳时代的零售商业空间集聚研究——以上海为例"
 sort_key: 202204
 authors: "Q. Cui, S. Zhang, Y. Huang"
 title: "[First-author] Retail Commercial Space Clustering Based on Post-carbon Era Context: A Case Study of Shanghai"

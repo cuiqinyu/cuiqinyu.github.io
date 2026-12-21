@@ -10,7 +10,7 @@ locale                   : "en-US"
 title                    : "Qinyu Cui"
 title_separator          : "-"
 name                     : &name "Qinyu Cui (崔秦毓)"
-description              : &description "Urban Studies; Transport Geography; Electric Vehicles (EVs)"
+description              : &description "Electric vehicles and transport policy"
 url                      : https://cuiqinyu.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "cuiqinyu/cuiqinyu.github.io"
@@ -84,8 +84,8 @@ analytics:
 # Site Author
 author:
   name             : "Qinyu Cui<br>(崔秦毓)"
-  avatar           : "bio_photo.jpg"
-  bio              : "Urban Studies;<br>Transport Geography;<br>Electric Vehicles (EVs)"
+  avatar           : "bio4.jpg"
+  bio              : "Electric Vehicles<br>Transport Policy"
   location         : "Guangzhou, GD, China"
   employer         :
   pubmed           : 
