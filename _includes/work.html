@@ -2,15 +2,7 @@
 <article class="work">
   {% if include.cover %}
     <div class="cover">
-      <img src="/images/{{ paper.art }}.svg" width="168" height="112" alt="" loading="lazy">
-      {% if paper.art == "weather" or paper.art == "ev-owners" %}
-        <svg class="ev-symbol" viewBox="0 0 240 160" aria-hidden="true">
-          <g transform="{% if paper.art == 'weather' %}translate(116 65){% else %}translate(111 102) scale(.93){% endif %}">
-            <circle r="19" fill="#12635e" stroke="white" stroke-width="3"/>
-            <path fill="white" d="M3-14 -10 2h8l-3 12L10-3H1z"/>
-          </g>
-        </svg>
-      {% endif %}
+      <img src="/images/{{ paper.art }}.svg?v=2" width="168" height="112" alt="" loading="lazy">
     </div>
   {% endif %}
   <div class="work-text">

@@ -1,12 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
-<path fill="#daebef" d="M0 0h240v160H0z"/>
-<circle cx="168" cy="43" r="25" fill="#ebae5c"/>
-<path fill="#fff" d="M35 42a15 15 0 0 1 17-16 20 20 0 0 1 39 5 13 13 0 0 1 15 11zM128 54a12 12 0 0 1 15-11 13 13 0 0 1 24 11z"/>
-<path fill="#85b5bc" d="M0 87 30 55 58 68 100 44 154 74 203 48 240 61V160H0z"/>
-<path fill="#4a8b8b" d="M0 61 54 79 104 60 160 88 209 70 240 43V160H0z"/>
-<path fill="#215568" d="M0 79Q36 74 119 89L240 63V160H0z"/>
-<path d="M116 88Q158 99 104 112T128 160" fill="none" stroke="#fef6e6" stroke-width="17"/>
-<path d="M116 88Q158 99 104 112T128 160" fill="none" stroke="#53848f" stroke-width="11"/>
-<path d="M116 88Q158 99 104 112T128 160" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 4"/>
-<path d="m39 49-9 13m26-13-9 13m25-13-9 13m25-13-9 13m-33-4-7 11m26-11-7 11" stroke="#609ca7" stroke-width="2.5"/>
+  <defs>
+    <g id="car">
+      <path d="M-23 0v7h7V0m32 0v7h7V0" fill="#192f39" stroke="#192f39" stroke-width="3" stroke-linejoin="round"/>
+      <path fill="currentColor" stroke="#fff9ee" stroke-width="2.6" d="M-26 1v-12q0-5 6-9l5-11q1-3 5-3h20q4 0 5 3l5 11q6 4 6 9V1z"/>
+      <path fill="#d9ebeb" d="m-15-20 4-10h22l4 10z"/>
+      <path fill="#fff3cd" d="M-22-12h11l2 5h-13zm44 0H11L9-7h13z"/>
+      <path stroke="#203841" stroke-width="3" d="M-6-4H6"/>
+    </g>
+  </defs>
+  <path fill="#daebef" d="M0 0h240v160H0z"/>
+  <circle cx="158" cy="26" r="21" fill="#ebae5c"/>
+  <path fill="white" d="M60 33a16 16 0 0 1 19-14 21 21 0 0 1 39-2q16-6 21 6 14-1 16 10z"/>
+  <path d="m103 39-6 9m18-9-6 9m18-9-6 9m18-9-6 9" stroke="#548fa2" stroke-width="2.6" stroke-linecap="round"/>
+  <path fill="#85b5bc" d="M0 53 37 76 72 56 123 83 180 56 213 68 240 42V160H0z"/>
+  <path fill="#4a8b8b" d="M0 69 60 92 99 76 135 88 173 79 205 88 240 68V160H0z"/>
+  <path fill="#7fae98" d="M0 90Q70 83 120 94 184 82 240 94V160H0z"/>
+  <path fill="#315361" stroke="#fff9ee" stroke-width="3" d="M-43 165 78 89H162L283 165"/>
+  <path stroke="#fff9ee" stroke-width="3.5" d="M120 92v5m0 7v9m0 8v13m0 10v16"/>
+  <path fill="none" stroke="#294d58" stroke-width="4" d="M15 122V60h210v62"/>
+  <g stroke="#fff9ee" stroke-width="2.5">
+    <rect x="44" y="40" width="49" height="43" rx="5" fill="#12635e"/>
+    <rect x="147" y="40" width="49" height="43" rx="5" fill="#b9532c"/>
+  </g>
+  <path fill="white" d="M67 45 51 65h10l-4 13 17-21H64z"/>
+  <path d="M71 74q10 0 10-10V59m-4-7v4m8-4v4" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path fill="white" d="M75 56h12v3a6 6 0 0 1-12 0z"/>
+  <path fill="white" fill-rule="evenodd" d="M155 76v-4h3V50q0-3 3-3h12q3 0 3 3v22h3v4zm7-25v8h10v-8z"/>
+  <path d="M175 60q6 0 6 5v3a3 3 0 0 0 6 0V55l-6-6" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
+  <path fill="white" d="M183 53h5v8h-3l-2-3z"/>
+  <use href="#car" x="69" y="138" color="#12635e"/>
+  <use href="#car" x="171" y="138" color="#be582e"/>
 </svg>
