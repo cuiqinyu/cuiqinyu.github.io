@@ -78,15 +78,15 @@ strong {font-weight:600;color:var(--ink)}
 .year:before,.role:before {content:"·";padding:0 .45em}
 .role {color:var(--muted);font-size:.82rem;white-space:nowrap}
 .more,.visitors {margin-top:50px}
-.visitor-grid {display:grid;grid-template-columns:1.55fr 1fr;gap:4%;margin-top:24px;align-items:center}
+.visitor-grid {--visitor-orange:#e87928;display:grid;grid-template-columns:1.55fr 1fr;gap:4%;margin-top:24px;align-items:center}
 .visitor-grid>div {min-width:0}
 .visitor-map {position:relative}
 .visitor-map img,.visitor-meta img {display:block}
 .visitor-map svg {position:absolute;inset:0;width:100%;height:100%}
 .visitor-map circle {fill:var(--accent);fill-opacity:.78;stroke:white;stroke-width:1.2}
-.visitor-map circle.top-ten {fill:#e87928;fill-opacity:1}
+.visitor-map circle.top-ten {fill:var(--visitor-orange);fill-opacity:1}
 .visitor-map circle.visitor-ripple {
-  fill:none;stroke:#e87928;stroke-width:1.6;vector-effect:non-scaling-stroke;pointer-events:none;
+  fill:none;stroke:var(--visitor-orange);stroke-width:1.6;vector-effect:non-scaling-stroke;pointer-events:none;
   transform-box:fill-box;transform-origin:center;opacity:0;
   animation:visitor-wave 2s cubic-bezier(.2,.55,.5,1) both;
 }
@@ -105,7 +105,11 @@ strong {font-weight:600;color:var(--ink)}
 .visitor-sources li {position:relative;cursor:default}
 .visitor-sources li::before {content:"";position:absolute;inset:auto 10px 0;height:1px;background:#e9efee}
 .visitor-sources li.active {background:#f1f7f6}
-.visitor-sources li.active .source-bar {background:#bf542e}
+.visitor-sources li.active .source-bar {background:var(--accent)}
+.visitor-sources li.top-ten .source-share {color:#b8500b}
+.visitor-sources li.top-ten .source-bar {background:var(--visitor-orange)}
+.visitor-sources li.top-ten.active {background:#fff5ec}
+.visitor-sources li.top-ten.active .source-bar {background:#b8500b}
 .source-place {padding-right:6px}
 .source-share {color:var(--accent);font-weight:600}
 .source-bar {position:absolute;left:10px;bottom:0;height:2px;background:#589a93;min-width:1px}

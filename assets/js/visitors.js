@@ -53,6 +53,8 @@
       const pct = 100 * count / stats.visitors;
       const share = pct < .05 ? '<0.1%' : pct.toFixed(1) + '%';
       const row = document.createElement('li');
+      const topTen = index < 10;
+      if (topTen) row.classList.add('top-ten');
       for (const [cls, value] of [['place',place],['count',n],['share',share],['bar','']]) {
         const cell = document.createElement('span');
         cell.className = 'source-' + cls;
@@ -68,7 +70,7 @@
       dot.setAttribute('cy',y);
       dot.setAttribute('r',3 + Math.log2(count+1) * 1.08);
       // SVG paints later siblings on top. Keep the ranked list in its original order.
-      if (index < 10) {
+      if (topTen) {
         dot.classList.add('top-ten');
         map.append(dot);
       } else {
