@@ -1,0 +1,32 @@
+<section class="visitors" aria-labelledby="visitors">
+  <div class="heading">
+    <h2 id="visitors"><span class="en">Visitor statistics</span><span class="zh">访客统计</span></h2>
+    <a href="https://info.flagcounter.com/nw1j"><span class="en">Full statistics</span><span class="zh">完整统计</span> ↗</a>
+  </div>
+  <div class="visitor-grid">
+    <div>
+      <div class="visitor-map" aria-hidden="true">
+        <img src="/images/visitor-land.svg" width="680" height="346" alt="">
+        <svg viewBox="0 0 680 346"></svg>
+        <span class="map-tip" hidden></span>
+      </div>
+      <div class="visitor-meta">
+        <span class="visitor-total"></span>
+        {% comment %}Only the official mini counter registers a view. Never reload it on data refresh.{% endcomment %}
+        <a href="https://info.flagcounter.com/nw1j"><img src="https://s01.flagcounter.com/mini/nw1j/bg_FFFFFF/txt_12645F/border_FFFFFF/flags_0/" width="160" height="20" alt="Flag Counter"></a>
+      </div>
+    </div>
+    <div class="visitor-sources">
+      <div class="source-heading">
+        <span class="en">Country or region</span><span class="zh">来源国家和地区</span>
+        <span class="en">Visitors</span><span class="zh">人数</span>
+        <span class="en">Share</span><span class="zh">占比</span>
+      </div>
+      <ol tabindex="0" aria-labelledby="visitors"></ol>
+      <p class="visitor-notice" hidden><span class="en">Showing saved statistics</span><span class="zh">暂时显示上次保存的数据</span></p>
+    </div>
+  </div>
+  {% comment %}Country label positions from Natural Earth 1:50m, projected to the artwork. No visitor coordinates are stored.{% endcomment %}
+  <script type="application/json" id="visitor-data">{"points":{{ site.data.visitor_points | jsonify }},"snapshot":{{ site.data.visitors | jsonify }}}</script>
+  <script src="/assets/js/visitors.js?v=1" defer></script>
+</section>

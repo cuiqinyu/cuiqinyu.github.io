@@ -77,28 +77,4 @@ redirect_from:
     <p class="zh">我在微信公众号 <a href="{{ site.data.outreach.wechat | escape }}">EnvironmentAndPlanningQ</a> 分享论文解析、讲座笔记和专业学习心得，也在哔哩哔哩的<a href="{{ site.data.outreach.bilibili }}">超级大汉堡五山分堡</a>分享同学访谈。</p>
   </details>
 </section>
-<section class="visitors" aria-labelledby="visitors">
-  <div class="heading">
-    <h2 id="visitors"><span class="en">Visitor statistics</span><span class="zh">访客统计</span></h2>
-    <a href="https://info.flagcounter.com/nw1j"><span class="en">Full statistics</span><span class="zh">完整统计</span> ↗</a>
-  </div>
-  {% comment %}Only the map records a view. The three overview charts read the same counter without incrementing it.{% endcomment %}
-  <div class="visitor-grid">
-    <figure class="visitor-map">
-      <figcaption><span class="en">Visitor map and total page views</span><span class="zh">访客地图与累计浏览量</span></figcaption>
-      <a href="https://info.flagcounter.com/nw1j"><img src="https://s01.flagcounter.com/map/nw1j/size_m/txt_354854/border_FFFFFF/pageviews_1/viewers_0/flags_0/" width="600" height="291" alt="Flag Counter"></a>
-    </figure>
-    <figure class="visitor-origins">
-      <figcaption><span class="en">Visitors by country and region</span><span class="zh">访客来源国家和地区占比</span> <small><span class="zh">（可左右滑动）</span><span class="en">(swipe to see more)</span></small></figcaption>
-      <a href="https://s01.flagcounter.com/countries/nw1j/"><img src="https://s01.flagcounter.com/chart.cgi?nw1j" width="660" height="225" alt="Flag Counter" loading="lazy"></a>
-    </figure>
-    <figure>
-      <figcaption><span class="en">Visitors in the last 7 days</span><span class="zh">近 7 天访客数</span></figcaption>
-      <a href="https://s01.flagcounter.com/more30/nw1j/"><img src="https://s01.flagcounter.com/overview1.cgi?nw1j&amp;chart=7" width="265" height="120" alt="Flag Counter" loading="lazy"></a>
-    </figure>
-    <figure>
-      <figcaption><span class="en">Page views in the last 7 days</span><span class="zh">近 7 天浏览量</span></figcaption>
-      <a href="https://s01.flagcounter.com/more30/nw1j/"><img src="https://s01.flagcounter.com/overview2.cgi?nw1j&amp;chart=7" width="265" height="120" alt="Flag Counter" loading="lazy"></a>
-    </figure>
-  </div>
-</section>
+{% include visitor-map.html %}
