@@ -4,6 +4,7 @@ featured: 1
 art: "charging"
 title: "Public EV charging accessibility: A systematic review of indicators and planning applications, with an illustrative future scenario"
 permalink: "/publication/public-ev-charging/"
+topic: electric-vehicles
 sort_key: 202700
 authors: "Q. Cui, G. Zhang, K. Zhang, T. Gu, P. Lin, H. Huang"
 venue: "Sustainable Cities and Society"

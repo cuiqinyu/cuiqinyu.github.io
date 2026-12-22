@@ -1,5 +1,6 @@
 ---
 title_zh: "社会公平视角下不同经济水平与建成年代社区的绿地暴露测度"
+topic: urban-spatial-science
 sort_key: 202208
 authors: "Q. Cui, Y. Huang, G. Yang, Y. Chen"
 issue: "19(15), 9611"

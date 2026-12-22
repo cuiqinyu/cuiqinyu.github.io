@@ -2,6 +2,7 @@
 title_zh: "天气对高速公路出行量的影响——电动汽车与燃油汽车的比较"
 featured: 3
 art: "weather"
+topic: electric-vehicles
 sort_key: 202508
 authors: "Q. Cui, C. Huang, K. Zhang, C. Gao, T. Gu, E. Ke, P. Lin"
 issue: "145, 104805"

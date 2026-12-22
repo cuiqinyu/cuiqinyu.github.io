@@ -4,6 +4,7 @@ featured: 5
 art: "parks"
 title: "Global evidence on urban park accessibility inequalities across 1,028 cities"
 permalink: "/publication/global-park-access/"
+topic: urban-spatial-science
 sort_key: 202612
 authors: "H. Ma, D. Fang, Q. Cui, K. Zhang, Y. Zhang, M.-P. Kwan"
 venue: "Nature Communications"

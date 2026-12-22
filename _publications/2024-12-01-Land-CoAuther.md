@@ -1,5 +1,6 @@
 ---
 title_zh: "面向城乡融合的空间治理探索——理论分析与案例研究"
+topic: urban-spatial-science
 sort_key: 202412
 authors: "L. Tan, Q. Cui, L. Chen, L. Wang"
 issue: "13(12), 2035"

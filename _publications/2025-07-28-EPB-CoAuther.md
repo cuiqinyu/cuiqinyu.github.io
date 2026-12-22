@@ -1,5 +1,6 @@
 ---
 title_zh: "对绿地距离的感知如何影响心理恢复"
+topic: urban-spatial-science
 sort_key: 202602
 authors: "H. Ma, Y. Zhang, Q. Cui, M.-P. Kwan, J. Cai"
 issue: "53(2), 319–335"

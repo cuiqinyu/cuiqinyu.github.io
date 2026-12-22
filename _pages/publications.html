@@ -4,37 +4,71 @@ title: Publications
 title_zh: 研究成果
 permalink: /publications/
 description: Journal articles, conference proceedings and preprints by Qinyu Cui.
+topics:
+  - id: electric-vehicles
+    en: Electric Vehicles and Transport Policy
+    zh: 电动汽车与交通政策
+  - id: travel-behaviour
+    en: Travel Behaviour and Transport Systems
+    zh: 出行行为与交通系统
+  - id: urban-spatial-science
+    en: Urban Spatial Science
+    zh: 城市空间科学
 ---
 <section class="listing">
-  <div class="heading"><h1><span class="en">Publications</span><span class="zh">研究成果</span></h1>
+  <div class="heading"><h1 id="publication-title"><span class="en">Publications</span><span class="zh">研究成果</span></h1>
     <a href="{{ site.author.googlescholar | escape }}">Google Scholar ↗</a>
   </div>
   {% assign works = site.publications | sort: 'sort_key' | reverse %}
   {% assign papers = works | where_exp: "item", "item.kind == nil" %}
-  {% assign years = papers | group_by_exp: "item", "item.sort_key | divided_by: 100" %}
-  <nav class="years" aria-label="Publication years">
-  {% for year in years %}<a href="#y{{ year.name }}">{{ year.name }}</a>{% endfor %}
-  <a href="#preprints"><span class="en">Preprints</span><span class="zh">预印本</span></a>
-  <a href="#projects"><span class="en">Projects</span><span class="zh">竞赛作品</span></a>
-  </nav>
-  <div class="esi-key">
-    <span>{% include esi-icon.html type="trophy" id="key" %}<span class="en">ESI Highly Cited Paper</span><span class="zh">ESI 高被引论文</span></span>
-    <span>{% include esi-icon.html type="flame" id="key" %}<span class="en">ESI Hot Paper</span><span class="zh">ESI 热点论文</span></span>
-  </div>
-  {% for year in years %}
-    <h2 id="y{{ year.name }}">{{ year.name }}</h2>
-    {% assign lead = "" | split: "," %}
-    {% assign other = "" | split: "," %}
-    {% for paper in year.items %}
-      {% assign first_author = paper.authors | replace: "，", "," | split: "," | first | strip %}
-      {% if paper.corresponding or first_author == "Q. Cui" or first_author == "崔秦毓" %}
-        {% assign lead = lead | push: paper %}
-      {% else %}
-        {% assign other = other | push: paper %}
-      {% endif %}
+  <nav class="topics" aria-labelledby="publication-title">
+    {% for topic in page.topics %}
+      {% assign group = papers | where: 'topic', topic.id %}
+      <a href="#{{ topic.id }}"><span class="en">{{ topic.en }}&nbsp;({{ group.size }})</span><span class="zh">{{ topic.zh }}（{{ group.size }}）</span></a>
     {% endfor %}
-    {% assign ordered = lead | concat: other %}
-    {% for paper in ordered %}{% include work.html paper=paper %}{% endfor %}
+  </nav>
+  <div class="publication-tools">
+    <div class="esi-key">
+      <span>{% include esi-icon.html type="trophy" id="key" %}<span class="en">ESI Highly Cited Paper</span><span class="zh">ESI 高被引论文</span></span>
+      <span>{% include esi-icon.html type="flame" id="key" %}<span class="en">ESI Hot Paper</span><span class="zh">ESI 热点论文</span></span>
+    </div>
+    <div class="supplements">
+      <a href="#preprints"><span class="en">Preprints</span><span class="zh">预印本</span></a>
+      <a href="#projects"><span class="en">Projects</span><span class="zh">竞赛作品</span></a>
+    </div>
+  </div>
+  {% for topic in page.topics %}
+    {% assign group = papers | where: 'topic', topic.id %}
+    {% assign years = group | group_by_exp: "item", "item.sort_key | divided_by: 100" %}
+    <section class="research-topic" aria-labelledby="{{ topic.id }}">
+      <h2 id="{{ topic.id }}"><span class="en">{{ topic.en }}</span><span class="zh">{{ topic.zh }}</span></h2>
+      {% for year in years %}
+        <div class="publication-year">
+          <time datetime="{{ year.name }}">{{ year.name }}</time>
+          <div>
+            {% assign lead = "" | split: "," %}
+            {% assign other = "" | split: "," %}
+            {% for paper in year.items %}
+              {% assign first_author = paper.authors | replace: "，", "," | split: "," | first | strip %}
+              {% if paper.corresponding or first_author == "Q. Cui" or first_author == "崔秦毓" %}
+                {% assign lead = lead | push: paper %}
+              {% else %}
+                {% assign other = other | push: paper %}
+              {% endif %}
+            {% endfor %}
+            {% assign ordered = lead | concat: other %}
+            {% for paper in ordered %}{% include work.html paper=paper %}{% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </section>
+  {% endfor %}
+  {% assign topic_ids = page.topics | map: "id" %}
+  {% for paper in papers %}
+    {% unless topic_ids contains paper.topic %}
+      {% unless unclassified %}<h2 id="other"><span class="en">Other publications</span><span class="zh">其他论文</span></h2>{% assign unclassified = true %}{% endunless %}
+      {% include work.html paper=paper %}
+    {% endunless %}
   {% endfor %}
   <h2 id="preprints"><span class="en">Preprints</span><span class="zh">预印本</span></h2>
   {% for paper in works %}{% if paper.kind == 'preprint' %}{% include work.html paper=paper %}{% endif %}{% endfor %}

@@ -27,7 +27,7 @@ h1 {font-size:clamp(2rem,4vw,2.95rem)}
 h2 a,h3 a {color:inherit}
 h2 a:hover,h3 a:hover {color:var(--accent)}
 strong {font-weight:600;color:var(--ink)}
-.mast,.mast nav,.brand,.base,.links,.links a,.heading,.years {display:flex;align-items:center}
+.mast,.mast nav,.brand,.base,.links,.links a,.heading {display:flex;align-items:center}
 .mast {min-height:86px;gap:32px;border-bottom:1px solid var(--line)}
 .brand {font-size:1.45rem;gap:10px;white-space:nowrap;margin-right:auto}
 .brand:hover {text-decoration:none}
@@ -64,7 +64,7 @@ strong {font-weight:600;color:var(--ink)}
 .venue {color:var(--accent)}
 .venue cite {font-weight:600;font-style:italic}
 .venue cite.non-journal {font-style:normal}
-.esi-key {display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;color:var(--muted);font-size:.86rem}
+.esi-key {display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--muted);font-size:.86rem}
 .esi-key>span {display:inline-flex;align-items:center;gap:6px}
 .esi-icon {display:inline-block;width:1em;height:1em;vertical-align:-.12em}
 .esi-key .esi-icon {width:18px;height:18px}
@@ -82,7 +82,12 @@ details p,.timeline {max-width:47rem;margin:18px 0 10px;padding:0}
 time {font-variant-numeric:tabular-nums;color:var(--accent)}
 .listing,.reading {max-width:900px;margin:58px auto 0}
 .listing>h1,.reading h1 {margin-bottom:28px}
-.years {gap:12px 24px;flex-wrap:wrap;font-size:.9rem}
+.topics,.publication-tools,.supplements {display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
+.topics {font-size:.92rem;font-weight:500}
+.publication-tools {justify-content:space-between;margin-top:14px;font-size:.86rem}
+.publication-year {display:grid;grid-template-columns:4.5rem minmax(0,1fr);border-bottom:1px solid var(--line)}
+.publication-year>time {padding-top:22px;font-weight:600;line-height:1.75}
+.publication-year .work:last-child {border-bottom:0}
 .listing h2[id] {margin-top:44px;padding-bottom:10px;font-size:1.8rem}
 .listing .work {padding:22px 0}
 .listing .work h3 {font-size:1.27rem}
@@ -132,6 +137,11 @@ time {font-variant-numeric:tabular-nums;color:var(--accent)}
   .work {gap:16px;align-items:flex-start}
   .work .cover {width:23%}
   .work h3,.listing .work h3 {font-size:1.2rem}
+  .topics {flex-direction:column;gap:6px}
+  .publication-year {grid-template-columns:1fr}
+  .publication-year>time {padding-top:16px}
+  .publication-year .work:first-child {padding-top:6px}
+  .listing .research-topic h2 {font-size:1.52rem;text-wrap:balance}
   .gallery {grid-template-columns:1fr}
   .listing,.reading {margin-top:34px}
   .timeline li,.event {grid-template-columns:1fr;gap:4px}
@@ -150,7 +160,7 @@ time {font-variant-numeric:tabular-nums;color:var(--accent)}
   .base {flex-wrap:wrap;gap:8px}
 }
 @media print {
-  .mast,.base,.links,.back,.years,.skip {display:none}
+  .mast,.base,.links,.back,.topics,.publication-tools,.skip {display:none}
   .wrap {width:100%}
   .work {break-inside:avoid}
   .listing,.reading {margin-top:0}
