@@ -1,0 +1,32 @@
+name: Refresh visitor statistics
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '2-59/5 * * * *'
+permissions:
+  contents: write
+concurrency: visitor-statistics
+jobs:
+  sync:
+    if: github.repository == 'cuiqinyu/cuiqinyu.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: visitor-stats
+          path: data
+      - name: Save updated totals only when they change
+        run: |
+          python3 .github/scripts/visitors.py data/visitors.json
+          cd data
+          if ! git diff --quiet -- visitors.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update visitor counts" -- visitors.json
+            git push origin HEAD:visitor-stats
+          fi
