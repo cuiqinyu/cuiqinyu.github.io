@@ -10,6 +10,9 @@
   function render() {
     const zh = document.documentElement.lang === 'zh';
     const names = new Intl.DisplayNames(zh ? 'zh-Hans' : 'en', {type:'region', style:zh ? 'short' : 'long'});
+    const regionNames = zh
+      ? {TW:'中国台湾', HK:'中国香港', MO:'中国澳门'}
+      : {TW:'Taiwan, China', HK:'Hong Kong, China', MO:'Macao, China'};
     const origins = Object.entries(stats.origins).sort((a,b) => b[1] - a[1]);
     const total = stats.visitors.toLocaleString('en');
     panel.querySelector('.visitor-total').textContent = zh
@@ -19,8 +22,8 @@
     list.replaceChildren();
     tip.hidden = true;
 
-    for (const [code, count] of origins) {
-      const place = names.of(code);
+    for (const [index, [code, count]] of origins.entries()) {
+      const place = regionNames[code] ?? names.of(code);
       const n = count.toLocaleString('en');
       const pct = 100 * count / stats.visitors;
       const share = pct < .05 ? '<0.1%' : pct.toFixed(1) + '%';
@@ -39,6 +42,7 @@
       dot.setAttribute('cx',x);
       dot.setAttribute('cy',y);
       dot.setAttribute('r',3 + Math.log2(count+1) * 1.08);
+      if (index < 10) dot.classList.add('top-ten');
       map.append(dot);
 
       function highlight() {
