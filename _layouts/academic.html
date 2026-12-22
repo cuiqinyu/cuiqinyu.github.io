@@ -1,43 +1,68 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% assign en_title = page.title_en | default: page.title | split: '] ' | last %}
   {% assign zh_title = page.title_zh | default: page.title | split: '] ' | last %}
-  <title data-zh="{% if page.url == '/' %}崔秦毓 · 电动汽车与交通政策{% else %}{{ zh_title | escape }} · 崔秦毓{% endif %}">{% if page.url == "/" %}Qinyu Cui · Electric Vehicles and Transport Policy{% else %}{{ en_title | escape }} · Qinyu Cui{% endif %}</title>
+  {% capture zh_page_title %}{% if page.url == '/' %}崔秦毓 · 电动汽车与交通政策{% else %}{{ zh_title | escape }} · 崔秦毓{% endif %}{% endcapture %}
+  {% capture en_page_title %}{% if page.url == '/' %}Qinyu Cui · Electric Vehicles and Transport Policy{% else %}{{ en_title | escape }} · Qinyu Cui{% endif %}{% endcapture %}
+  <title data-en="{{ en_page_title }}">{{ zh_page_title }}</title>
   <meta name="description" content="{{ page.description | default: en_title | default: site.description | strip_html | escape }}">
-  <meta property="og:title" content="{{ en_title | escape }}{% if page.url != '/' %} · Qinyu Cui{% endif %}">
+  <meta property="og:title" content="{{ zh_page_title }}">
   <meta property="og:image" content="{{ site.url }}/images/{{ site.author.avatar }}">
   <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Qinyu Cui">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <link rel="icon" href="/images/route.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/css/academic.css?v=11">
   <script>
     const root = document.documentElement;
-    const originalTitle = document.title;
+    const chineseTitle = document.title;
+    function selectedLanguage() {
+      const lang = new URLSearchParams(location.search).get('lang');
+      if (lang === 'zh' || lang === 'en') return lang;
+      try { return sessionStorage.getItem('siteLanguage'); } catch {}
+    }
     function setLanguage(lang) {
-      root.lang = lang === 'zh' ? 'zh' : 'en';
+      root.lang = lang === 'en' ? 'en' : 'zh';
+      document.title = root.lang === 'en' ? document.querySelector('title').dataset.en : chineseTitle;
       const logo = document.querySelector('.brand img');
       if (logo) logo.alt = root.lang === 'zh' ? '首页' : 'Home';
-      document.title = root.lang === 'zh' ? document.querySelector('title').dataset.zh : originalTitle;
-      try { localStorage.setItem('language', root.lang); } catch (e) {}
+      const nav = document.querySelector('.mast nav');
+      if (nav) nav.setAttribute('aria-label', root.lang === 'zh' ? '主导航' : 'Main');
+      try { sessionStorage.setItem('siteLanguage', root.lang); } catch {}
     }
-    function syncLanguage() {
-      const explicit = new URLSearchParams(location.search).get('lang');
-      let saved;
-      try { saved = localStorage.getItem('language'); } catch (e) {}
-      setLanguage(explicit || saved);
+    async function chooseLanguage() {
+      const selected = selectedLanguage();
+      if (selected) return setLanguage(selected);
+      // Request only the two-letter region code. Keep only the language in this tab.
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 2000);
+      let lang = 'zh';
+      try {
+        const response = await fetch('https://get.geojs.io/v1/ip/country', {
+          credentials: 'omit', referrerPolicy: 'no-referrer', signal: controller.signal
+        });
+        if (response.ok) {
+          const code = (await response.text()).trim().toUpperCase();
+          if (/^[A-Z]{2}$/.test(code) && !['CN','HK','MO','TW','XX','ZZ'].includes(code)) lang = 'en';
+        }
+      } catch {
+        // Keep the Chinese default if the lookup is unavailable.
+      } finally {
+        clearTimeout(timer);
+      }
+      // A manual switch while the request was pending takes priority.
+      setLanguage(selectedLanguage() || lang);
     }
-    syncLanguage();
-    addEventListener('pageshow', syncLanguage);
+    chooseLanguage();
   </script>
+  <link rel="stylesheet" href="/assets/css/academic.css?v=11">
 </head>
 <body>
   <a class="skip" href="#content"><span class="en">Skip to content</span><span class="zh">跳到正文</span></a>
   <header class="mast wrap">
-    <a class="brand" href="/"><img src="/images/route.svg" width="38" height="38" alt="Home"></a>
-    <nav aria-label="Main">
+    <a class="brand" href="/"><img src="/images/route.svg" width="38" height="38" alt="首页"></a>
+    <nav aria-label="主导航">
       {% for item in site.data.navigation.main %}
         <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% elsif page.url contains item.url and item.url != "/" %} aria-current="location"{% endif %}><span class="en">{{ item.title }}</span><span class="zh">{{ item.zh }}</span></a>
       {% endfor %}
@@ -50,13 +75,29 @@
   </footer>
   <script>
     const languageButton = document.getElementById('language');
+    function syncNavigation() {
+      const lang = new URLSearchParams(location.search).get('lang');
+      if (lang !== 'en' && lang !== 'zh') return;
+      for (const link of document.querySelectorAll('a[href^="/"]')) {
+        const url = new URL(link.href);
+        if (url.origin !== location.origin || /\.[a-z0-9]+$/i.test(url.pathname)) continue;
+        url.searchParams.set('lang', lang);
+        link.setAttribute('href', url.pathname + url.search + url.hash);
+      }
+    }
+    if (selectedLanguage()) setLanguage(selectedLanguage());
+    syncNavigation();
     languageButton.hidden = false;
     languageButton.onclick = () => {
-      setLanguage(root.lang === 'en' ? 'zh' : 'en');
       const url = new URL(location.href);
-      url.searchParams.set('lang', root.lang);
+      url.searchParams.set('lang', root.lang === 'en' ? 'zh' : 'en');
       history.replaceState(null, '', url);
+      setLanguage(url.searchParams.get('lang'));
+      syncNavigation();
     };
+    addEventListener('pageshow', event => {
+      if (event.persisted) chooseLanguage();
+    });
   </script>
 </body>
 </html>

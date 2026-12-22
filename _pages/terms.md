@@ -13,6 +13,10 @@ The privacy of my visitors is extremely important. This Privacy Policy outlines 
 
 First and foremost, I will never share your email address or any other personal information to anyone without your direct consent.
 
+### Language selection
+
+When no language is selected, your browser requests a country or region code from [GeoJS](https://www.geojs.io/docs/v1/endpoints/country/). GeoJS receives the public IP address used for this request. The language selector stores only the language in your browser tab’s session storage. You can skip the lookup by opening the [Chinese homepage](/?lang=zh) or [English homepage](/?lang=en).
+
 ### Log Files
 
 Like many other websites, this site uses log files to help learn about when, from where, and how often traffic flows to this site. The information in these log files include:
