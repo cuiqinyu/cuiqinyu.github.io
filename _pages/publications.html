@@ -28,9 +28,11 @@ topics:
     {% endfor %}
   </nav>
   <div class="publication-tools">
+    {% assign cited_count = papers | where_exp: "item", "item.highly_cited" | size %}
+    {% assign hot_count = papers | where_exp: "item", "item.hot_paper" | size %}
     <div class="esi-key">
-      <span>{% include esi-icon.html type="trophy" id="key" %}<span class="en">ESI Highly Cited Paper</span><span class="zh">ESI 高被引论文</span></span>
-      <span>{% include esi-icon.html type="flame" id="key" %}<span class="en">ESI Hot Paper</span><span class="zh">ESI 热点论文</span></span>
+      <span>{% include esi-icon.html type="trophy" id="key" %}<span class="en">ESI Highly Cited Paper{% unless cited_count == 1 %}s{% endunless %}&nbsp;({{ cited_count }})</span><span class="zh">ESI 高被引论文（{{ cited_count }}）</span></span>
+      <span>{% include esi-icon.html type="flame" id="key" %}<span class="en">ESI Hot Paper{% unless hot_count == 1 %}s{% endunless %}&nbsp;({{ hot_count }})</span><span class="zh">ESI 热点论文（{{ hot_count }}）</span></span>
     </div>
     <div class="supplements">
       <a href="#preprints"><span class="en">Preprints</span><span class="zh">预印本</span></a>

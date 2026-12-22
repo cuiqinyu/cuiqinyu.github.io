@@ -17,15 +17,39 @@ redirect_from:
   </div>
   <div class="portrait"><img src="/images/{{ site.author.avatar }}" alt="" fetchpriority="high"></div>
   <div class="bio">
-    <p class="en">I study how transport policy can better serve electric vehicle drivers. I use travel data and interviews with EV owners to understand where public chargers are needed, how weather affects long-distance travel, and what drivers value in everyday use.</p>
-    <p class="zh">我研究交通政策如何更好地满足电动汽车用户的出行需求。通过分析出行数据和车主访谈，我关注公共充电设施的选址、天气对长途出行的影响，以及车主在日常用车中最看重什么。</p>
+    <p class="en">I study electric vehicles and transport policy, with a focus on planning public charging networks that drivers can easily access near home and work. I use travel data to study how weather affects long-distance EV trips and analyse interviews with EV owners to understand their everyday needs. My other research interests include travel behaviour and transport systems, as well as urban spatial science.</p>
+    <p class="zh">我主要研究电动汽车与交通政策，重点关注如何布局公共充电设施，让车主在家和工作地点附近都能方便地充电。我利用出行数据分析天气对电动汽车长途出行的影响，并通过车主访谈了解日常用车需求。我的研究也涉及出行行为与交通系统，以及城市空间科学。</p>
     <nav class="links" aria-label="Contact">
       <a href="mailto:{{ site.author.email }}"><svg viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" rx="2"/><path d="m2 3 8 6 8-6"/></svg><span class="en">Email</span><span class="zh">邮箱</span></a>
       <a href="{{ site.author.googlescholar | escape }}"><span class="en">Google Scholar ↗</span><span class="zh">谷歌学术 ↗</span></a>
       <a href="{{ site.author.orcid }}">ORCID ↗</a>
       <a href="{{ site.author.researchgate }}">ResearchGate ↗</a>
       <a href="https://github.com/{{ site.author.github }}">GitHub ↗</a>
+      <span class="wechat">
+        <button type="button" aria-describedby="wechat-id">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16l-4 2 1-4a6 6 0 0 1-3-5c0-4 4-7 9-7 4 0 8 3 8 6M22 15c0 2-1 3-2 4l1 3-4-2h-2c-4 0-7-2-7-5s3-6 7-6 7 3 7 6Z"/><path stroke-width="2.4" stroke-linecap="round" d="M8 7h0m5 0h0m0 7h0m4 0h0"/></svg>
+          <span class="en">WeChat</span><span class="zh">微信</span>
+        </button>
+        <span id="wechat-id" role="tooltip" hidden>cqyhhh0530</span>
+      </span>
     </nav>
+    <script>
+      const wechat = document.querySelector('.wechat');
+      const trigger = wechat.querySelector('button');
+      const preview = document.getElementById('wechat-id');
+      function showWechat() {
+        preview.hidden = false;
+        preview.style.right = trigger.getBoundingClientRect().right < preview.offsetWidth + 8 ? 'auto' : '0';
+      }
+      function hideWechat() { preview.hidden = true; }
+      wechat.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showWechat(); });
+      wechat.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideWechat(); });
+      trigger.addEventListener('focus', showWechat);
+      trigger.addEventListener('click', showWechat);
+      document.addEventListener('pointerdown', e => { if (!wechat.contains(e.target)) hideWechat(); });
+      document.addEventListener('focusin', e => { if (!wechat.contains(e.target)) hideWechat(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') hideWechat(); });
+    </script>
   </div>
 </section>
 <section class="selected">
@@ -52,4 +76,29 @@ redirect_from:
     <p class="en">I share reading notes and lectures on <a href="{{ site.data.outreach.wechat | escape }}">EnvironmentAndPlanningQ</a> and interview fellow students on <a href="{{ site.data.outreach.bilibili }}">Bilibili</a>.</p>
     <p class="zh">我在微信公众号 <a href="{{ site.data.outreach.wechat | escape }}">EnvironmentAndPlanningQ</a> 分享论文解析、讲座笔记和专业学习心得，也在哔哩哔哩的<a href="{{ site.data.outreach.bilibili }}">超级大汉堡五山分堡</a>分享同学访谈。</p>
   </details>
+</section>
+<section class="visitors" aria-labelledby="visitors">
+  <div class="heading">
+    <h2 id="visitors"><span class="en">Visitor statistics</span><span class="zh">访客统计</span></h2>
+    <a href="https://info.flagcounter.com/nw1j"><span class="en">Full statistics</span><span class="zh">完整统计</span> ↗</a>
+  </div>
+  {% comment %}Only the map records a view. The three overview charts read the same counter without incrementing it.{% endcomment %}
+  <div class="visitor-grid">
+    <figure class="visitor-map">
+      <figcaption><span class="en">Visitor map and total page views</span><span class="zh">访客地图与累计浏览量</span></figcaption>
+      <a href="https://info.flagcounter.com/nw1j"><img src="https://s01.flagcounter.com/map/nw1j/size_m/txt_354854/border_FFFFFF/pageviews_1/viewers_0/flags_0/" width="600" height="291" alt="Flag Counter"></a>
+    </figure>
+    <figure class="visitor-origins">
+      <figcaption><span class="en">Visitors by country and region</span><span class="zh">访客来源国家和地区占比</span> <small><span class="zh">（可左右滑动）</span><span class="en">(swipe to see more)</span></small></figcaption>
+      <a href="https://s01.flagcounter.com/countries/nw1j/"><img src="https://s01.flagcounter.com/chart.cgi?nw1j" width="660" height="225" alt="Flag Counter" loading="lazy"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="en">Visitors in the last 7 days</span><span class="zh">近 7 天访客数</span></figcaption>
+      <a href="https://s01.flagcounter.com/more30/nw1j/"><img src="https://s01.flagcounter.com/overview1.cgi?nw1j&amp;chart=7" width="265" height="120" alt="Flag Counter" loading="lazy"></a>
+    </figure>
+    <figure>
+      <figcaption><span class="en">Page views in the last 7 days</span><span class="zh">近 7 天浏览量</span></figcaption>
+      <a href="https://s01.flagcounter.com/more30/nw1j/"><img src="https://s01.flagcounter.com/overview2.cgi?nw1j&amp;chart=7" width="265" height="120" alt="Flag Counter" loading="lazy"></a>
+    </figure>
+  </div>
 </section>
