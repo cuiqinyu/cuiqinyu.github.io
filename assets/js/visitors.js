@@ -7,6 +7,31 @@
   const notice = panel.querySelector('.visitor-notice');
   let stats = snapshot;
 
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let inView = false;
+  let rippleTimer;
+
+  function rippleRound() {
+    const dots = Array.from(map.querySelectorAll('.top-ten'));
+    const count = Math.min(dots.length, Math.random() < .5 ? 2 : 3);
+    for (let i = 0; i < count; i++) {
+      const [dot] = dots.splice(Math.floor(Math.random() * dots.length), 1);
+      const ring = dot.cloneNode(false);
+      ring.setAttribute('class', 'visitor-ripple');
+      ring.style.setProperty('--spread', 1 + 20 / dot.r.baseVal.value);
+      ring.style.animationDelay = i * (260 + Math.random() * 100) + 'ms';
+      ring.addEventListener('animationend', () => ring.remove(), {once:true});
+      map.prepend(ring);
+    }
+    rippleTimer = setTimeout(rippleRound, 2850 + Math.random() * 650);
+  }
+
+  function syncRipples() {
+    clearTimeout(rippleTimer);
+    map.querySelectorAll('.visitor-ripple').forEach(ring => ring.remove());
+    if (inView && !document.hidden && !reducedMotion.matches) rippleRound();
+  }
+
   function render() {
     const zh = document.documentElement.lang === 'zh';
     const names = new Intl.DisplayNames(zh ? 'zh-Hans' : 'en', {type:'region', style:zh ? 'short' : 'long'});
@@ -42,8 +67,13 @@
       dot.setAttribute('cx',x);
       dot.setAttribute('cy',y);
       dot.setAttribute('r',3 + Math.log2(count+1) * 1.08);
-      if (index < 10) dot.classList.add('top-ten');
-      map.append(dot);
+      // SVG paints later siblings on top. Keep the ranked list in its original order.
+      if (index < 10) {
+        dot.classList.add('top-ten');
+        map.append(dot);
+      } else {
+        map.prepend(dot);
+      }
 
       function highlight() {
         row.classList.add('active');
@@ -64,6 +94,7 @@
         item.addEventListener('pointerleave',clear);
       }
     }
+    syncRipples();
   }
 
   const interval = 5 * 60 * 1000;
@@ -95,6 +126,12 @@
     notice.hidden = false;
   }
   render();
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    syncRipples();
+  }).observe(map);
+  reducedMotion.addEventListener('change', syncRipples);
+  document.addEventListener('visibilitychange', syncRipples);
   new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   refresh();
   setInterval(refresh,interval);
